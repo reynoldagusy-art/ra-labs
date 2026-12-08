@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kayon — Rumah Peristirahatan, Ubud</title>
+<meta name="description" content="Kayon, hotel butik 18 kamar di Ubud. Tipe kamar, paket menginap, promo musiman, dan reservasi langsung. Sarapan termasuk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2322312B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23E9E3D6' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#E9E3D6;
+    --sand-2:#F3EEE4;
+    --forest:#22312B;
+    --forest-2:#2C4038;
+    --ink:#1A211D;
+    --muted:#6D7370;
+    --line:rgba(26,33,29,.14);
+    --gold:#A98A52;
+    --display:"Gilda Display",Georgia,serif;
+    --sans:"Karla",-apple-system,"Segoe UI",sans-serif;
+    --pad:clamp(20px,5vw,72px);
+    --max:1320px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--sand-2);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16.5px;line-height:1.66;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:.005em;text-wrap:pretty}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+  .eyebrow{font-size:.63rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 30px;background:var(--forest);color:var(--sand-2);border:1px solid var(--forest);text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;transition:background .22s,color .22s}
+  .btn:hover{background:transparent;color:var(--forest)}
+  .btn--light{background:var(--sand-2);color:var(--forest);border-color:var(--sand-2)}
+  .btn--light:hover{background:transparent;color:var(--sand-2)}
+  .btn--ghost{background:transparent;color:var(--sand-2);border-color:rgba(233,227,214,.5)}
+  .btn--ghost:hover{background:var(--sand-2);color:var(--forest);border-color:var(--sand-2)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  ::selection{background:var(--gold);color:#fff}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:70;padding:22px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;transition:background .3s,padding .3s}
+  .nav.is-stuck{background:rgba(243,238,228,.96);backdrop-filter:blur(12px);padding-block:14px;box-shadow:0 1px 0 var(--line)}
+  .brand{text-decoration:none}
+  .brand b{font-family:var(--display);font-size:1.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand-2);transition:color .3s;display:block;line-height:1.1}
+  .brand span{font-size:.52rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(233,227,214,.62);transition:color .3s}
+  .nav.is-stuck .brand b{color:var(--ink)}
+  .nav.is-stuck .brand span{color:var(--muted)}
+  .nav__links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+  .nav__links a{text-decoration:none;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,227,214,.85);transition:color .3s}
+  .nav.is-stuck .nav__links a{color:var(--ink)}
+  .nav__links a:hover{color:var(--gold)}
+  .nav__links .nav__cta{border:1px solid rgba(233,227,214,.5);padding:11px 18px;color:var(--sand-2)}
+  .nav.is-stuck .nav__links .nav__cta{background:var(--forest);border-color:var(--forest);color:var(--sand-2)}
+  .nav__links .nav__cta:hover{background:var(--sand-2);color:var(--forest);border-color:var(--sand-2)}
+  .nav.is-stuck .nav__links .nav__cta:hover{background:transparent;color:var(--forest)}
+  .burger{display:none;background:none;border:1px solid rgba(233,227,214,.5);width:44px;height:44px;align-items:center;justify-content:center;color:var(--sand-2);cursor:pointer}
+  .nav.is-stuck .burger{color:var(--ink);border-color:var(--line)}
+  @media(max-width:960px){
+    .nav__links{display:none}
+    .burger{display:inline-flex}
+    .nav__links.is-open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:var(--forest);padding:8px var(--pad) 22px}
+    .nav__links.is-open a{color:var(--sand-2)!important;font-size:.78rem;padding:14px 0;width:100%;border-bottom:1px solid rgba(233,227,214,.14)}
+    .nav__links.is-open .nav__cta{border:0;margin-top:16px;display:flex;justify-content:center;background:var(--gold);border-color:var(--gold);color:#fff!important}
+  }
+
+  /* hero */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:var(--sand-2)}
+  .hero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,19,.5) 0%,rgba(15,22,19,.06) 34%,rgba(15,22,19,.52) 74%,rgba(15,22,19,.82) 100%)}
+  .hero__in{position:relative;z-index:2;width:100%;padding-bottom:clamp(38px,6vw,76px);padding-top:150px}
+  .hero h1{font-size:clamp(2.6rem,7.2vw,6.4rem);line-height:.94;max-width:15ch;margin:20px 0 0;letter-spacing:-.005em}
+  .hero h1 em{font-style:italic;color:#DCC49C}
+  .hero__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:26px;margin-top:30px}
+  .hero__sub{max-width:38ch;font-size:.94rem;color:rgba(233,227,214,.84)}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:10px}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(233,227,214,.55);display:none}
+  @media(min-width:900px){.scroll-hint{display:block}}
+
+  /* booking bar */
+  .bookbar{background:var(--forest);color:var(--sand-2);border-bottom:1px solid rgba(233,227,214,.12)}
+  .bookbar .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:1px;align-items:end;padding-block:18px}
+  .bookbar label{display:grid;gap:4px;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,227,214,.55);padding-right:16px}
+  .bookbar input,.bookbar select{font-family:var(--sans);font-size:.86rem;font-weight:300;background:transparent;border:0;border-bottom:1px solid rgba(233,227,214,.28);color:var(--sand-2);padding:6px 0;min-height:34px;width:100%}
+  .bookbar input:focus,.bookbar select:focus{outline:none;border-color:var(--gold)}
+  .bookbar select option{color:var(--ink)}
+  .bookbar .btn{min-height:44px;padding:0 20px;font-size:.64rem;margin-left:14px}
+  @media(max-width:960px){.bookbar .wrap{grid-template-columns:1fr 1fr;gap:14px}.bookbar .btn{grid-column:1/-1;margin-left:0;width:100%}}
+
+  /* sections */
+  .sec{padding-block:clamp(58px,8.5vw,120px)}
+  .sec--dark{background:var(--forest);color:var(--sand-2)}
+  .sec--sand{background:var(--sand)}
+  .sec__head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+  .sec__head h2{font-size:clamp(2rem,4.3vw,3.4rem);margin-top:16px}
+  .sec__head p{color:var(--muted);font-size:.93rem;max-width:40ch}
+  .sec--dark .sec__head p{color:rgba(233,227,214,.66)}
+  @media(max-width:860px){.sec__head{grid-template-columns:1fr;align-items:start}}
+
+  /* rooms */
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px)}
+  @media(max-width:960px){.rooms{grid-template-columns:1fr}}
+  .room{border:1px solid var(--line);background:var(--sand-2);display:flex;flex-direction:column}
+  .room__img{aspect-ratio:4/3;overflow:hidden;background:var(--forest)}
+  .room__img img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+  .room:hover .room__img img{transform:scale(1.04)}
+  .room__body{padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column;flex:1}
+  .room__name{font-family:var(--display);font-size:1.42rem;margin-bottom:6px}
+  .room__size{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .room__desc{font-size:.85rem;color:var(--muted);line-height:1.6}
+  .room__list{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:5px;font-size:.79rem;color:var(--muted)}
+  .room__list li::before{content:"— ";color:var(--gold)}
+  .room__foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .room__price{font-family:var(--display);font-size:1.3rem}
+  .room__price small{display:block;font-family:var(--sans);font-size:.66rem;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  .room__link{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--forest);padding-bottom:2px}
+  .room__link:hover{color:var(--gold);border-color:var(--gold)}
+
+  /* promo */
+  .promos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px)}
+  @media(max-width:900px){.promos{grid-template-columns:1fr}}
+  .promo{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;color:var(--sand-2);padding:clamp(22px,3vw,38px)}
+  .promo__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .promo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,22,19,.12) 0%,rgba(15,22,19,.62) 58%,rgba(15,22,19,.9) 100%)}
+  .promo__in{position:relative;z-index:2;width:100%}
+  .promo__tag{font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:#DCC49C;display:block;margin-bottom:12px}
+  .promo h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:10px;max-width:20ch}
+  .promo p{font-size:.86rem;color:rgba(233,227,214,.82);max-width:42ch}
+  .promo__meta{margin-top:18px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(233,227,214,.24)}
+  .promo__date{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(233,227,214,.72)}
+  .promo__link{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(233,227,214,.9);padding-bottom:2px}
+  .promo__link:hover{color:#DCC49C;border-color:#DCC49C}
+
+  /* facilities + journal */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,72px);align-items:center}
+  @media(max-width:900px){.split{grid-template-columns:1fr}}
+  .split__img{position:relative}
+  .split__img img{width:100%;aspect-ratio:5/6;object-fit:cover}
+  .fac{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 26px;font-size:.85rem}
+  @media(max-width:520px){.fac{grid-template-columns:1fr}}
+  .fac li{display:grid;grid-template-columns:16px 1fr;gap:9px;color:var(--muted)}
+  .fac li::before{content:"·";color:var(--gold);font-size:1.3rem;line-height:.7}
+
+  .journal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.6vw,30px)}
+  @media(max-width:900px){.journal{grid-template-columns:1fr}}
+  .post{text-decoration:none;display:block;border-top:1px solid var(--line);padding-top:16px}
+  .post:hover .post__title{color:var(--gold)}
+  .post__date{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:9px}
+  .post__title{font-family:var(--display);font-size:1.24rem;margin-bottom:8px;transition:color .2s}
+  .post__body{font-size:.84rem;color:var(--muted);line-height:1.6}
+  .post__more{display:inline-block;margin-top:12px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:2px}
+
+  /* booking form */
+  .booking{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,68px);align-items:start}
+  @media(max-width:900px){.booking{grid-template-columns:1fr}}
+  .booking h2{font-size:clamp(2rem,4.2vw,3.2rem);margin-bottom:16px}
+  .booking > div > p{color:rgba(233,227,214,.7);font-size:.92rem;max-width:40ch}
+  .booking__facts{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;font-size:.84rem;color:rgba(233,227,214,.72);max-width:360px}
+  .booking__facts li{display:grid;grid-template-columns:14px 1fr;gap:10px}
+  .booking__facts li::before{content:"—";color:var(--gold)}
+  form.bk{background:rgba(233,227,214,.06);border:1px solid rgba(233,227,214,.2);padding:clamp(20px,2.8vw,34px);display:grid;gap:13px}
+  form.bk h3{font-size:1.34rem;margin-bottom:2px}
+  form.bk label{display:grid;gap:6px;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,227,214,.72)}
+  form.bk input,form.bk select,form.bk textarea{font-family:var(--sans);font-size:.88rem;font-weight:300;padding:11px 12px;background:rgba(15,22,19,.45);border:1px solid rgba(233,227,214,.22);color:var(--sand-2);min-height:46px;width:100%}
+  form.bk textarea{resize:vertical;min-height:70px}
+  form.bk input:focus,form.bk select:focus,form.bk textarea:focus{outline:none;border-color:var(--gold)}
+  form.bk .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){form.bk .row{grid-template-columns:1fr}}
+  .bk__total{font-size:.78rem;color:rgba(233,227,214,.6);padding-top:4px}
+  .bk__total b{color:#DCC49C;font-weight:400}
+  form.bk button{width:100%;margin-top:4px}
+
+  footer{background:var(--forest);color:rgba(233,227,214,.5);border-top:1px solid rgba(233,227,214,.12)}
+  footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:.72rem;letter-spacing:.05em}
+  footer a{text-decoration:none;border-bottom:1px solid rgba(233,227,214,.24)}
+  footer a:hover{color:var(--sand-2)}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .75s,transform .75s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.room__img img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><b>Kayon</b><span>Ubud · Bali</span></a>
+  <ul class="nav__links" id="links">
+    <li><a href="#kamar">Kamar</a></li>
+    <li><a href="#promo">Paket</a></li>
+    <li><a href="#jurnal">Jurnal</a></li>
+    <li><a href="#fasilitas">Fasilitas</a></li>
+    <li><a class="nav__cta" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20mau%20tanya%20ketersediaan%20kamar." target="_blank" rel="noopener">Tanya kamar</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.3"/></svg>
+  </button>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="hero__bg" src="https://files.catbox.moe/g47efg.jpg" alt="Kolam renang Kayon dengan bangunan kayu beratap sirap dan kursi santai di dek" width="1400" height="933" fetchpriority="high">
+    <div class="hero__in wrap">
+      <p class="eyebrow" style="color:#DCC49C">18 kamar · Ubud, Gianyar</p>
+      <h1>Delapan belas kamar. Satu <em>kebun</em>.</h1>
+      <div class="hero__row">
+        <p class="hero__sub">Sebuah rumah peristirahatan kecil di tepi sawah, tempat sarapan disajikan pelan-pelan dan tidak ada kamar yang berhadapan langsung dengan kamar lain.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#kamar">Lihat kamar</a>
+          <a class="btn btn--ghost" href="#promo">Paket menginap</a>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-hint">Gulir</span>
+  </section>
+
+  <form class="bookbar" id="quickBook" onsubmit="return false;">
+    <div class="wrap">
+      <label>Check-in<input type="date" id="qIn" required></label>
+      <label>Check-out<input type="date" id="qOut" required></label>
+      <label>Tamu<select id="qGuests"><option>1 tamu</option><option selected>2 tamu</option><option>3 tamu</option><option>4 tamu</option></select></label>
+      <label>Kamar<select id="qRoom"><option>Garden Room</option><option>Pool Suite</option><option>River Villa</option></select></label>
+      <a class="btn btn--light" href="#" id="qBtn">Cek ketersediaan</a>
+    </div>
+  </form>
+
+  <section class="sec" id="kamar">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">Kamar</p>
+          <h2>Tiga tipe, delapan belas pintu.</h2>
+        </div>
+        <p>Semua tarif sudah termasuk sarapan untuk dua orang, kopi tubruk sepanjang pagi, dan parkir. Harga belum termasuk pajak 21%.</p>
+      </div>
+
+      <div class="rooms">
+        <article class="room reveal">
+          <div class="room__img"><img src="https://files.catbox.moe/y009zh.jpg" alt="Kamar Garden Room dengan tempat tidur kayu, seprai putih, dan bantal teal" width="1400" height="933" loading="lazy" decoding="async"></div>
+          <div class="room__body">
+            <h3 class="room__name">Garden Room</h3>
+            <p class="room__size">32 m² · 1 kamar tidur · teras kebun</p>
+            <p class="room__desc">Menghadap kebun belakang. Kamar mandi dengan shower terbuka, dan pintu geser kayu yang dibiarkan terbuka sepanjang sore.</p>
+            <ul class="room__list"><li>Tempat tidur king</li><li>AC &amp; kipas langit-langit</li><li>Kopi &amp; teh di kamar</li></ul>
+            <div class="room__foot">
+              <div class="room__price">Rp1.450.000<small>per malam, 2 orang</small></div>
+              <a class="room__link" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20mau%20tanya%20Garden%20Room." target="_blank" rel="noopener">Tanya</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room reveal">
+          <div class="room__img"><img src="https://files.catbox.moe/ksasvm.jpg" alt="Dek kolam dengan kursi santai bergaris menghadap pegunungan" width="1400" height="933" loading="lazy" decoding="async"></div>
+          <div class="room__body">
+            <h3 class="room__name">Pool Suite</h3>
+            <p class="room__size">58 m² · 1 kamar tidur · kolam pribadi</p>
+            <p class="room__desc">Kolam kecil 3×4 meter di teras pribadi, menghadap ke arah bukit. Paling sering dipesan untuk malam kedua setelah tamu sadar Garden Room terlalu kecil.</p>
+            <ul class="room__list"><li>Tempat tidur king</li><li>Kolam pribadi</li><li>Bathtub di luar ruangan</li></ul>
+            <div class="room__foot">
+              <div class="room__price">Rp2.350.000<small>per malam, 2 orang</small></div>
+              <a class="room__link" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20mau%20tanya%20Pool%20Suite." target="_blank" rel="noopener">Tanya</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="room reveal">
+          <div class="room__img"><img src="https://files.catbox.moe/i7ldvk.jpg" alt="Area daybed dengan tirai putih menghadap air di waktu senja" width="1400" height="933" loading="lazy" decoding="async"></div>
+          <div class="room__body">
+            <h3 class="room__name">River Villa</h3>
+            <p class="room__size">84 m² · 1 kamar tidur · tepi sungai</p>
+            <p class="room__desc">Villa terpisah di ujung properti, dengan suara air sepanjang malam. Untuk dua orang yang tidak ingin bertemu tamu lain saat sarapan.</p>
+            <ul class="room__list"><li>Tempat tidur king</li><li>Ruang tamu terpisah</li><li>Sarapan di teras</li></ul>
+            <div class="room__foot">
+              <div class="room__price">Rp3.400.000<small>per malam, 2 orang</small></div>
+              <a class="room__link" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20mau%20tanya%20River%20Villa." target="_blank" rel="noopener">Tanya</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sand" id="promo">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">Paket &amp; promo</p>
+          <h2>Yang sedang berlaku musim ini.</h2>
+        </div>
+        <p>Paket di bawah dipesan langsung lewat WhatsApp, tanpa komisi perantara. Ketersediaan terbatas karena jumlah kamarnya sedikit.</p>
+      </div>
+
+      <div class="promos">
+        <article class="promo reveal">
+          <img class="promo__bg" src="https://files.catbox.moe/exruy3.jpg" alt="Kolam infinity menghadap laut dengan kursi santai putih dan pohon kelapa" width="1400" height="933" loading="lazy" decoding="async">
+          <div class="promo__in">
+            <span class="promo__tag">Paket 3 malam</span>
+            <h3>Menginap tiga malam, bayar dua.</h3>
+            <p>Berlaku untuk Garden Room dan Pool Suite, Senin sampai Kamis. Termasuk satu makan malam berdua di restoran dan sesi pijat 60 menit.</p>
+            <div class="promo__meta">
+              <span class="promo__date">1 Des 2026 — 28 Feb 2027</span>
+              <a class="promo__link" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20tertarik%20paket%203%20malam%20bayar%202." target="_blank" rel="noopener">Tanya paket</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="promo reveal">
+          <img class="promo__bg" src="https://files.catbox.moe/5kw0bm.jpg" alt="Kolam renang berundak dengan bangunan beratap ilalang dan latar pegunungan batu" width="1400" height="933" loading="lazy" decoding="async">
+          <div class="promo__in">
+            <span class="promo__tag">Honeymoon</span>
+            <h3>Dua malam, satu meja panjang berdua.</h3>
+            <p>River Villa dengan dekorasi bunga, sarapan mengambang di kolam, dan makan malam tujuh hidangan yang disajikan di teras villa.</p>
+            <div class="promo__meta">
+              <span class="promo__date">Sepanjang tahun · Rp6.900.000</span>
+              <a class="promo__link" href="https://wa.me/6289699673553?text=Halo%20Kayon%2C%20saya%20tertarik%20paket%20honeymoon." target="_blank" rel="noopener">Tanya paket</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fasilitas">
+    <div class="wrap">
+      <div class="split">
+        <div class="split__img reveal">
+          <img src="https://files.catbox.moe/y009zh.jpg" alt="Interior kamar dengan panel kayu, lukisan tradisional, dan pintu kaca ke taman" width="1400" height="933" loading="lazy" decoding="async">
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Fasilitas</p>
+          <h2 style="margin-top:16px">Tidak banyak, tapi semuanya<br>kami rawat sendiri.</h2>
+          <p style="color:var(--muted);font-size:.93rem;max-width:46ch;margin-top:14px">Kami tidak punya kolam olimpiade atau gym. Yang ada: kolam kecil yang bersih, dapur yang memasak tiga kali sehari, dan staf yang tinggal di desa yang sama.</p>
+          <ul class="fac">
+            <li>Kolam renang 12 meter</li>
+            <li>Restoran, sarapan 07.00–10.30</li>
+            <li>Pijat &amp; yoga di paviliun</li>
+            <li>Wi-Fi di seluruh area</li>
+            <li>Antar-jemput bandara (berbayar)</li>
+            <li>Sepeda gratis untuk tamu</li>
+            <li>Laundry 24 jam</li>
+            <li>Parkir mobil &amp; motor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sand" id="jurnal">
+    <div class="wrap">
+      <div class="sec__head reveal">
+        <div>
+          <p class="eyebrow">Jurnal</p>
+          <h2>Catatan dari Ubud.</h2>
+        </div>
+        <p>Hal-hal kecil di sekitar properti: panen, cuaca, dan pekerjaan yang sedang berjalan.</p>
+      </div>
+
+      <div class="journal">
+        <article class="post reveal">
+          <span class="post__date">1 Desember 2026</span>
+          <h3 class="post__title">Musim hujan, dan apa yang berubah</h3>
+          <p class="post__body">Jalan setapak ke sawah kami perbaiki bulan ini. Sarapan dipindah ke pendopo supaya tetap kering, dan kolam dibersihkan dua kali sehari.</p>
+          <span class="post__more">Baca</span>
+        </article>
+        <article class="post reveal">
+          <span class="post__date">18 November 2026</span>
+          <h3 class="post__title">Kopi sekarang dari Kintamani</h3>
+          <p class="post__body">Kami berhenti memakai kopi dariSupplier lama dan sekarang membeli langsung dari kelompok tani di Kintamani, 40 kg tiap dua minggu.</p>
+          <span class="post__more">Baca</span>
+        </article>
+        <article class="post reveal">
+          <span class="post__date">3 November 2026</span>
+          <h3 class="post__title">Tiga kamar baru selesai dicat</h3>
+          <p class="post__body">Garden Room nomor 4, 5, dan 6 selesai diperbaiki setelah musim kemarau. Warna dinding dikembalikan ke kapur asli, bukan cat tembok biasa.</p>
+          <span class="post__more">Baca</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--dark" id="reservasi">
+    <div class="wrap">
+      <div class="booking">
+        <div class="reveal">
+          <p class="eyebrow">Reservasi</p>
+          <h2 style="margin-top:16px">Pesan langsung, tanpa komisi.</h2>
+          <p>Kami balas setiap pertanyaan dalam beberapa jam. Untuk tanggal yang sudah penuh, kami akan menawarkan tanggal terdekat yang masih tersedia.</p>
+          <ul class="booking__facts">
+            <li>Check-in 14.00 · check-out 12.00</li>
+            <li>Sarapan untuk dua orang termasuk</li>
+            <li>Pembatalan gratis sampai 7 hari sebelum tiba</li>
+            <li>Pembayaran transfer atau kartu saat tiba</li>
+            <li>Anak di bawah 6 tahun gratis</li>
+          </ul>
+        </div>
+
+        <form class="bk reveal" id="bkForm" onsubmit="return false;">
+          <h3>Minta kamar</h3>
+          <label>Nama<input type="text" id="bNama" required placeholder="Nama lengkap"></label>
+          <div class="row">
+            <label>Check-in<input type="date" id="bIn" required></label>
+            <label>Check-out<input type="date" id="bOut" required></label>
+          </div>
+          <div class="row">
+            <label>Tamu<select id="bGuests"><option>1 tamu</option><option selected>2 tamu</option><option>3 tamu</option><option>4 tamu</option></select></label>
+            <label>Tipe kamar
+              <select id="bRoom">
+                <option data-price="1450000">Garden Room</option>
+                <option data-price="2350000">Pool Suite</option>
+                <option data-price="3400000">River Villa</option>
+              </select>
+            </label>
+          </div>
+          <label>Catatan<textarea id="bNote" placeholder="Permintaan khusus, jam tiba, antar-jemput…"></textarea></label>
+          <p class="bk__total" id="bkTotal">Pilih tanggal untuk melihat perkiraan total.</p>
+          <button class="btn btn--light" type="submit">Kirim lewat WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kayon — Jl. Raya Sanggingan, Ubud, Gianyar, Bali</span>
+    <span>+62 896-9967-3553 · <a href="mailto:reynold.agusy@gmail.com">reynold.agusy@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+  const WA = '6289699673553';
+
+  // nav
+  const nav = document.getElementById('nav');
+  let lastY = -1;
+  window.addEventListener('scroll', function(){
+    const y = window.scrollY;
+    if (y === lastY) return;
+    lastY = y;
+    nav.classList.toggle('is-stuck', y > 40);
+  }, {passive:true});
+
+  const burger = document.getElementById('burger');
+  const links = document.getElementById('links');
+  burger.addEventListener('click', function(){
+    const open = links.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(open));
+  });
+  links.addEventListener('click', function(e){
+    if (e.target.tagName === 'A') {
+      links.classList.remove('is-open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // util
+  function fmt(n){ return 'Rp' + n.toLocaleString('id-ID'); }
+  function tgl(v){
+    if (!v) return '-';
+    return new Date(v + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+  }
+  function nights(a,b){
+    if (!a || !b) return 0;
+    const d = (new Date(b) - new Date(a)) / 86400000;
+    return d > 0 ? d : 0;
+  }
+
+  // quick bar
+  const qIn = document.getElementById('qIn');
+  const qOut = document.getElementById('qOut');
+  const today = new Date().toISOString().slice(0,10);
+  qIn.min = today; qOut.min = today;
+  document.getElementById('qBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    if (!qIn.value || !qOut.value) { qIn.focus(); return; }
+    const n = nights(qIn.value, qOut.value);
+    if (n < 1) { qOut.focus(); return; }
+    const room = document.getElementById('qRoom').value;
+    const guests = document.getElementById('qGuests').value;
+    const msg = 'Halo Kayon, saya mau cek ketersediaan kamar.\n\n' +
+      'Check-in: ' + tgl(qIn.value) + '\n' +
+      'Check-out: ' + tgl(qOut.value) + '\n' +
+      'Malam: ' + n + '\n' +
+      'Tamu: ' + guests + '\n' +
+      'Kamar: ' + room;
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // form reservasi + estimasi
+  const bIn = document.getElementById('bIn');
+  const bOut = document.getElementById('bOut');
+  const bRoom = document.getElementById('bRoom');
+  const bTotal = document.getElementById('bkTotal');
+  bIn.min = today; bOut.min = today;
+
+  function est(){
+    const n = nights(bIn.value, bOut.value);
+    const price = Number(bRoom.selectedOptions[0].dataset.price);
+    if (!n) { bTotal.textContent = 'Pilih tanggal untuk melihat perkiraan total.'; return; }
+    const sub = n * price;
+    const tax = Math.round(sub * 0.21);
+    bTotal.innerHTML = n + ' malam · ' + fmt(sub) + ' + pajak ' + fmt(tax) +
+      ' = <b>' + fmt(sub + tax) + '</b>';
+  }
+  [bIn, bOut, bRoom].forEach(function(el){ el.addEventListener('change', est); });
+
+  document.getElementById('bkForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const n = nights(bIn.value, bOut.value);
+    if (n < 1) { bOut.focus(); return; }
+    let msg = 'Halo Kayon, saya mau memesan kamar.\n\n' +
+      'Nama: ' + document.getElementById('bNama').value.trim() + '\n' +
+      'Check-in: ' + tgl(bIn.value) + '\n' +
+      'Check-out: ' + tgl(bOut.value) + ' (' + n + ' malam)\n' +
+      'Tamu: ' + document.getElementById('bGuests').value + '\n' +
+      'Kamar: ' + bRoom.value + '\n' +
+      'Perkiraan: ' + bTotal.textContent.replace(/\s+/g,' ').trim();
+    const note = document.getElementById('bNote').value.trim();
+    if (note) msg += '\nCatatan: ' + note;
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(msg), '_blank');
+  });
+
+  // reveal
+  const io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
